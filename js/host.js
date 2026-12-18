@@ -268,8 +268,28 @@
   }
 
   /* ============ init ============ */
+  /** If GitHub Pages is missing a file (404), say which one instead of crashing mysteriously. */
+  function missingFiles() {
+    const m = [];
+    if (typeof Peer === 'undefined') m.push('js/vendor/peerjs.min.js');
+    if (typeof qrcode === 'undefined') m.push('js/vendor/qrcode.js');
+    if (!MB.art) m.push('js/art.js');
+    if (!MB.audio) m.push('js/audio.js');
+    if (!MB.narrator) m.push('js/narrator.js');
+    if (!MB.boards) m.push('js/boards.js');
+    if (!MB.Dock) m.push('js/dock.js');
+    if (MB.boards && !MB.boards.get('parchiboom')) m.push('js/boards/parchiboom.js');
+    if (MB.boards && !MB.boards.get('monopolee')) m.push('js/boards/monopolee.js');
+    if (!MB.Game) m.push('js/engine.js');
+    if (!MB.HostNet) m.push('js/net.js');
+    if (!MB.Renderer) m.push('js/render.js');
+    return m;
+  }
+
   async function init() {
     MB.setLang(MB.detectLang(), true);
+    const missing = missingFiles();
+    if (missing.length) { $('warn').textContent = 'Missing files on the server (404): ' + missing.join(', ') + '. Upload the full folder, keeping the js/ and css/ subfolders.'; MB.applyDom(); return; }
     MB.applyDom();
     renderer = new MB.Renderer($('board-svg'), $('stage'));
     renderLobby();

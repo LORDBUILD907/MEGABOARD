@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#d94f4f">
+<title>MEGABOARD · Phone</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="phone table-bg">
+<div id="status" class="statuspill"></div>
+
+<!-- join -->
+<section id="s-join" class="pscreen on">
+  <div class="pmain">
+    <div class="ptitle marker-title" data-i18n="title"></div>
+    <div class="fieldrow">
+      <div class="hintmsg"><span data-i18n="room"></span>: <b id="roomlabel">----</b></div>
+      <input id="nameIn" class="name-input" maxlength="12" autocomplete="off" autocapitalize="words" data-i18n-ph="name_ph">
+      <button id="joinBtn" class="btn green" style="font-size:1.8rem" data-i18n="join"></button>
+      <div class="errmsg" id="joinErr"></div>
+      <div class="lang-toggle" style="justify-content:center"><button data-lang-btn="es">ES</button><button data-lang-btn="en">EN</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- lobby -->
+<section id="s-lobby" class="pscreen">
+  <div class="ptop panel"><div id="lobAv"></div><div class="who"><span id="lobName"></span><small data-i18n="ready"></small></div></div>
+  <div class="pmain">
+    <div class="bigmsg wobble" data-i18n="lobby_hint"></div>
+    <ul class="plist phone" id="lobList" style="width:min(86vw,380px)"></ul>
+    <div class="hintmsg" id="lobInfo"></div>
+  </div>
+</section>
+
+<!-- game -->
+<section id="s-game" class="pscreen">
+  <div class="ptop panel"><i class="tape tl"></i><div id="gAv"></div><div class="who"><span id="gName"></span><small id="gRound"></small></div>
+    <div class="stat"><b id="gScore">0</b><span id="gSub"></span></div></div>
+  <div class="pmain" id="pmain"></div>
+  <div id="cardslot"></div>
+  <div class="minisb paper" id="minisb"></div>
+</section>
+
+<!-- over -->
+<section id="s-over" class="pscreen">
+  <div class="pmain">
+    <div class="ptitle marker-title" data-i18n="game_over"></div>
+    <div id="overAv"></div>
+    <div class="bigmsg" id="overPlace"></div>
+    <ul class="plist phone" id="overList" style="width:min(86vw,380px)"></ul>
+    <div class="hintmsg" data-i18n="lobby_hint"></div>
+  </div>
+</section>
+
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/art.js"></script>
+<script src="js/net.js"></script>
+<script src="js/play.js"></script>
+</body>
+</html>

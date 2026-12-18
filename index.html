@@ -3,90 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEGABOARD · Host</title>
+<title>MEGABOARD / Tablerazo</title>
 <link rel="stylesheet" href="css/style.css">
-<style>
-  #qrbox svg { width: 210px; height: 210px; display: block; }
-  #roomchip svg { width: 64px; height: 64px; display: block; }
-  @keyframes shake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-7px,4px) rotate(-.4deg); } 40% { transform: translate(6px,-5px) rotate(.4deg); } 60% { transform: translate(-5px,-3px); } 80% { transform: translate(4px,5px); } }
-  #board-svg.shake { animation: shake .45s; }
-  .relic { animation: bob 1.4s ease-in-out infinite; }
-  #warn { color: #b00020; font-size: .95rem; margin-top: .4rem; }
-</style>
 </head>
-<body class="host table-bg">
-
-<svg id="board-svg" xmlns="http://www.w3.org/2000/svg"></svg>
-
-<!-- ============ in-game HUD ============ -->
-<div id="stage">
-  <div id="roundbar" class="hud panel"><span id="roundtxt"></span><small id="roundsub"></small><i class="tape tl"></i></div>
-  <div id="turnbar" class="hud paper"><span class="chip" id="turnchip"></span><span id="turntxt"></span></div>
-
-  <div id="scoreboard" class="hud panel"><i class="tape top"></i><h3 id="sbtitle"></h3><div id="sbrows"></div></div>
-
-  <div id="narrator" class="hud"><div id="narratorDie"></div><div id="bubble"><b id="bubblename"></b><span id="bubbletext"></span></div></div>
-
-  <div id="bigdie" class="hud"></div>
-  <div id="dockbox" class="hud panel"><i class="tape tl"></i><i class="tape tr"></i><h2 id="dbTitle"></h2><div class="sub" id="dbSub"></div><div id="dbChips"></div><div id="dbCards"></div></div>
-  <div id="banner" class="hud"><div class="slab panel"><i class="tape top"></i><div class="big" id="bannerbig"></div><div class="small" id="bannersmall"></div></div></div>
-
-  <div id="toolbtns" class="hud">
-    <button class="btn small paper" id="btnPhone" data-i18n="preview"></button>
-    <button class="btn small paper" id="btnMute" data-i18n="mute"></button>
-    <button class="btn small paper" id="btnFs" data-i18n="fullscreen"></button>
-  </div>
-  <div id="roomchip" class="hud panel"><div id="chipqr"></div><div><div data-i18n="room"></div><div class="rc" id="chipcode"></div></div></div>
-</div>
-
-<!-- ============ lobby ============ -->
-<div id="lobby" class="table-bg">
-  <div class="box panel">
-    <i class="tape tl"></i><i class="tape tr"></i>
-    <h1 class="marker-title"><span data-i18n="title"></span></h1>
-    <div class="qrcol">
-      <div data-i18n="scan"></div>
-      <div id="joinurl"></div>
-      <div id="qrbox" class="paper"></div>
-      <div id="roomcode">····</div>
-      <div id="warn"></div>
-    </div>
-    <div>
-      <h2 style="margin:.1em 0" data-i18n="players"></h2>
-      <ul class="plist" id="plist"></ul>
-      <div class="setrow"><label data-i18n="language"></label>
-        <span class="lang-toggle"><button data-lang-btn="es">ES</button><button data-lang-btn="en">EN</button></span></div>
-      <div class="setrow"><label data-i18n="length"></label>
-        <button class="btn small" id="len-quick"></button><button class="btn small" id="len-normal"></button><button class="btn small" id="len-marathon"></button></div>
-      <div class="lobby-actions">
-        <button class="btn small blue" id="btnBot" data-i18n="add_bot"></button>
-        <button class="btn small paper" id="btnSolo" data-i18n="solo"></button>
-      </div>
-      <div class="lobby-actions"><button class="btn green" id="startBtn" data-i18n="start"></button></div>
-      <div class="hint" id="starthint"></div>
+<body class="index table-bg">
+<div class="langbar lang-toggle"><button data-lang-btn="es">ES</button><button data-lang-btn="en">EN</button></div>
+<main class="hero panel">
+  <i class="tape tl"></i><i class="tape tr"></i>
+  <div id="dice" style="display:flex;justify-content:center;gap:.4rem"></div>
+  <h1 class="marker-title" data-i18n="title"></h1>
+  <p class="sub" data-i18n="subtitle"></p>
+  <div class="actions">
+    <a class="btn green" href="host.html" style="font-size:1.6rem" data-i18n="host_btn"></a>
+    <div class="join-row">
+      <input id="code" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" data-i18n-ph="code_ph">
+      <button id="go" class="btn blue" data-i18n="join_btn"></button>
     </div>
   </div>
-</div>
-
-<!-- ============ game over ============ -->
-<div id="over"><div class="box panel"><i class="tape top"></i><h2 data-i18n="game_over"></h2><ol id="overlist"></ol><button class="btn green" id="againBtn" data-i18n="play_again"></button></div></div>
-
-<!-- solo-test phone preview -->
-<div id="phonebox"><button class="btn small red x" id="phoneX">X</button><iframe id="phoneframe" title="phone"></iframe></div>
-
-<script src="js/vendor/peerjs.min.js"></script>
-<script src="js/vendor/qrcode.js"></script>
+  <p class="how"><b data-i18n="how_title"></b>: <span data-i18n="how_text"></span></p>
+</main>
 <script src="js/i18n.js"></script>
 <script src="js/art.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/narrator.js"></script>
-<script src="js/boards.js"></script>
-<script src="js/dock.js"></script>
-<script src="js/boards/parchiboom.js"></script>
-<script src="js/boards/monopolee.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/net.js"></script>
-<script src="js/render.js"></script>
-<script src="js/host.js"></script>
+<script>
+  MB.setLang(MB.detectLang(), true); MB.applyDom();
+  document.querySelectorAll('[data-lang-btn]').forEach(function (b) { b.addEventListener('click', function () { MB.setLang(b.dataset.langBtn); }); });
+  document.getElementById('dice').innerHTML = [5, 3, 6].map(function (v, i) { return '<div class="dice-doodle" style="transform:rotate(' + (i * 14 - 14) + 'deg)">' + MB.art.dieFace(v) + '</div>'; }).join('');
+  function go() {
+    var c = document.getElementById('code').value.toUpperCase().replace(/[^A-Z]/g, '');
+    if (c.length === 4) location.href = 'play.html?room=' + c;
+  }
+  document.getElementById('go').onclick = go;
+  document.getElementById('code').addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+</script>
 </body>
 </html>
